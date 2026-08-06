@@ -27,6 +27,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 60px;
 }
 
 
@@ -124,6 +125,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
             border-radius:50%;
             object-fit:cover;
             border:6px solid #8b5cf6;
+            box-shadow: 0 0 30px #5b6dff;
+            transition: 0.5s;
         }
 
         section{
@@ -169,13 +172,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
         #inspiration{
     padding:80px 20px;
-    background:#f8f9fa;
+    background:whitesmoke;
     text-align:center;
 }
 
 #inspiration .section-title{
     font-size:35px;
-    color:#222;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color:black;
     margin-bottom:40px;
 }
 
@@ -183,7 +187,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     width:350px;
     max-width:90%;
     margin:auto;
-    background:#fff;
+    background:white;
     border-radius:20px;
     padding:25px;
     box-shadow:0 8px 25px rgba(0,0,0,0.15);
@@ -195,7 +199,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     transform:translateY(-10px);
     box-shadow:0 12px 30px rgba(0,0,0,0.25)
     ;
-    color:#222;
+    color:black;
 }
 
 .inspiration-card img{
@@ -210,14 +214,17 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 .inspiration-card h3{
     font-size:28px;
     color:#333;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     margin-bottom:15px;
 }
 
 .inspiration-card p{
     font-size:16px;
-    color:#555;
+    color:black;
     line-height:1.7;
 }
+
+
 
 /* Responsive */
 
@@ -359,12 +366,12 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
         <h2 class="section-title">Contact Me</h2>
 
-        <form>
-            <input type="text" placeholder="Your Name" required>
+        <form id="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required>
 
-            <input type="email" placeholder="Your Email" required>
+            <input type="email" id="email" placeholder="Your Email" required>
 
-            <textarea rows="5" placeholder="Your Message" required></textarea>
+            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
 
             <button type="submit">Send Message</button>
         </form>
@@ -394,8 +401,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 </section>
 
-    <p class="last">This is my first portfolio website:</p>
 
+
+    <p class="last">This is my first portfolio website:</p>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="Array.js"></script>
    
 

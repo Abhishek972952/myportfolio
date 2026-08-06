@@ -6,7 +6,7 @@
 // }
 // abhi()
 
-emailjs.init("GuEQjYBU4smd3rOf");
+emailjs.init("8UgL63DUY7XkZx_sF");
 
 // Contact Form
 const form = document.getElementById("contact-form");
@@ -21,8 +21,8 @@ form.addEventListener("submit", function (event) {
     };
 
     emailjs.send(
-        "YOUR_SERVICE_ID",
-        "YOUR_TEMPLATE_ID",
+        "service_h000x6b",
+        "template_56ucjab",
         templateParams
     )
     .then(function () {
