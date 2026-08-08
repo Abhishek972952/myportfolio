@@ -7,405 +7,538 @@
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <title>Document</title>
  <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial,sans-serif;
-        }
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        html{
-            scroll-behavior:smooth;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        body{
-            background: black;
-            color:white;
-        }
+body {
+    background: linear-gradient(135deg, #07151a, #16211b);
+    color: #eefcf4;
+    line-height: 1.7;
+}
 
-        .image{
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: .80;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    background: rgba(18, 30, 34, .98);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+}
+
+.logo {
+    font-size: 30px;
+    color: #ffffff;
+    letter-spacing: -2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #d9eee5;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #8b5cf6;
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: #ffffff;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 86px 8%;
+    flex-wrap: wrap;
+    gap: 34px;
+}
+
+.hero .content {
+    max-width: 560px;
+}
+
+.hero .content h3 {
+    color: #bdebd7;
+    font-size: 20px;
+}
+
+.hero .content h1 {
+    font-size: clamp(2.9rem, 5vw, 56px);
+    line-height: 1.04;
+    margin: 10px 0;
+    color: #ffffff;
+}
+
+.hero .content h2 {
+    color: #8b5cf6;
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.hero .content p {
+    line-height: 1.85;
+    color: #bccbcb;
+}
+
+.abhi {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 13px 26px;
+    border-radius: 8px;
+    border: 2px solid #8b5cf6;
+    color: white;
+    background: transparent;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.abhi:hover {
+    color: white;
+    background: #8b5cf6;
+}
+
+.social {
+    margin-top: 30px;
+}
+
+.social a {
+    color: #eaf1f7;
+    text-decoration: none;
+    margin-right: 14px;
+    font-weight: 700;
+}
+
+.social a:hover {
+    color: #8b5cf6;
+}
+
+.image {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 60px;
 }
 
-
-
-        nav{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            padding:20px 8%;
-            background:#111827;
-            position:sticky;
-            top:0;
-        }
-
-        .logo{
-            color:white;
-            font-size:30px;
-        }
-
-        nav ul{
-            display:flex;
-            list-style:none;
-            gap:30px;
-            
-        }
-
-        nav ul li a{
-            color:whitesmoke;
-            text-decoration:none;
-        }
-
-        nav ul li a:hover{
-            color:#8b5cf6;
-        }
-
-        .hero{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            padding:80px 8%;
-            flex-wrap:wrap;
-        }
-
-        .content{
-            max-width:550px;
-        }
-
-        .content h1{
-            font-size:55px;
-            margin:10px 0;
-        }
-
-        .content h2{
-            color:#8b5cf6;
-            margin-bottom:15px;
-        }
-
-        .content p{
-            line-height:1.8;
-        }
-
-        .btn,
-        .abhi{
-            display:inline-block;
-            padding:12px 22px;
-            margin-top:20px;
-            text-decoration:none;
-            border-radius:8px;
-            margin-right:10px;
-        }
-
-        .abhi:hover{
-            background:#8b5cf6;
-            color:white;
-        }
-
-        .abhi{
-            border:2px solid #8b5cf6;
-            color:white;
-        }
-
-        .social{
-            margin-top:20px;
-        }
-
-        .social a{
-            color:white;
-            text-decoration:none;
-            margin-right:15px;
-        }
-
-        .image img{
-            width:320px;
-            height:320px;
-            border-radius:50%;
-            object-fit:cover;
-            border:6px solid #8b5cf6;
-            box-shadow: 0 0 30px #5b6dff;
-            transition: 0.5s;
-        }
-
-        section{
-            padding:70px 8%;
-        }
-
-        h2.section-title{
-            text-align:center;
-            color:blue;
-            margin-bottom:20px;
-        }
-
-        .project{
-            background:darkolivegreen;
-            padding:20px;
-            margin:15px 0;
-            border-radius:10px;
-        }
-
-        #contact form{
-            max-width:500px;
-            margin:auto;
-        }
-
-        #contact input,
-        #contact textarea{
-            width:100%;
-            padding:12px;
-            margin-bottom:15px;
-            border:none;
-            border-radius:8px;
-        }
-
-        #contact button{
-            width:100%;
-            padding:12px;
-            background:yellowgreen;
-            color:white;
-            border:none;
-            border-radius:8px;
-            cursor:pointer;
-        }
-
-        #inspiration{
-    padding:80px 20px;
-    background:whitesmoke;
-    text-align:center;
+.image img {
+    width: min(330px, 78vw);
+    height: 330px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid #8b5cf6;
+    box-shadow: 0 0 28px rgba(139, 92, 246, 0.55);
 }
 
-#inspiration .section-title{
-    font-size:35px;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    color:black;
-    margin-bottom:40px;
+section {
+    padding: 70px 8%;
 }
 
-.inspiration-card{
-    width:350px;
-    max-width:90%;
-    margin:auto;
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    box-shadow:0 8px 25px rgba(0,0,0,0.15);
-    transition:0.4s ease;
+section:nth-child(even) {
+    background: rgba(255,255,255,.03);
 }
 
-.inspiration-card:hover{
-    
-    transform:translateY(-10px);
-    box-shadow:0 12px 30px rgba(0,0,0,0.25)
-    ;
-    color:black;
+.section-title {
+    text-align: center;
+    font-size: clamp(2rem, 3vw, 2.7rem);
+    margin-bottom: 24px;
+    color: #bdebd7;
 }
 
-.inspiration-card img{
-    width:220px;
-    height:220px;
-    object-fit:cover;
-    border-radius:50%;
-    border:4px solid green;
-    margin-bottom:20px;
+.about-text {
+    max-width: 780px;
+    margin: auto;
+    text-align: center;
+    line-height: 1.95;
+    color: #bdcfc9;
 }
 
-.inspiration-card h3{
-    font-size:28px;
-    color:#333;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    margin-bottom:15px;
+.resume-layout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(210px, 1fr));
+    gap: 22px;
 }
 
-.inspiration-card p{
-    font-size:16px;
-    color:black;
-    line-height:1.7;
+.resume-card {
+    background: linear-gradient(135deg, #13261f, #1d3630);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 15px;
+    padding: 24px;
 }
 
+.resume-card h3 {
+    color: #fff;
+    margin-bottom: 10px;
+}
 
+.resume-card p {
+    color: #b2cbc4;
+}
 
-/* Responsive */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(230px, 1fr));
+    gap: 20px;
+}
 
-@media(max-width:768px){
+.project {
+    background: linear-gradient(135deg, #344e3d, #203422);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.16);
+}
 
-    .inspiration-card{
-        width:95%;
-        padding:20px;
+.project h3 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: #ccd8d1;
+}
+
+.project-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 12px;
+    background: rgba(255,255,255,.08);
+    border-radius: 999px;
+    padding: 8px 12px;
+    color: #d6f7dc;
+}
+
+#contact form {
+    max-width: 540px;
+    margin: auto;
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: #183126;
+    color: white;
+}
+
+#contact button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: none;
+    background: #8b5cf6;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#contact button:hover {
+    background: #a38aff;
+}
+
+.card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.card div {
+    background: #1f2937;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+.inspiration-card {
+    max-width: 350px;
+    margin: auto;
+    background: white;
+    color: black;
+    padding: 28px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.inspiration-card img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid green;
+}
+
+.inspiration-card h3 {
+    margin-top: 16px;
+    color: #333;
+}
+
+.inspiration-card p {
+    margin-top: 12px;
+    color: #555;
+}
+
+.last {
+    text-align: center;
+    font-size: 18px;
+    padding: 28px 8%;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
     }
 
-    .inspiration-card img{
-        width:180px;
-        height:180px;
+    .hero .content {
+        max-width: 100%;
     }
 
-    .inspiration-card h3{
-        font-size:24px;
+    .resume-layout,
+    .project-grid {
+        grid-template-columns: 1fr;
     }
 
-    .inspiration-card p{
-        font-size:15px;
+    .image img {
+        width: min(300px, 82vw);
+        height: 300px;
     }
-
 }
 
-       
+@media (max-width: 768px) {
+    nav {
+        padding: 16px 24px;
+    }
 
-        .card{
-            
-            display: flex;
-            justify-content: center;
-            align-items: center;
-           
-        }
+    .menu-toggle {
+        display: flex;
+    }
 
-        .last{
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: larger;
-        }
+    .nav-links {
+        position: fixed;
+        left: 0;
+        top: 72px;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 0;
+        background: #111827;
+        border-top: 1px solid #333;
+        transform: translateY(-140%);
+        transition: transform 0.3s ease;
+    }
 
+    .nav-links.open {
+        transform: translateY(0);
+    }
 
+    .hero {
+        padding-top: 40px;
+    }
 
-        @media(max-width:768px){
-            .hero{
-                flex-direction:column-reverse;
-                text-align:center;
-            }
+    .hero .content h1 {
+        font-size: 40px;
+    }
 
-            .image img{
-                width:250px;
-                height:250px;
-                margin-bottom:30px;
-            }
+    .hero .content p {
+        font-size: 15px;
+    }
+}
 
-            .content h1{
-                font-size:40px;
-            }
-        }
     </style>
 
 <head>
 <body> 
-    <nav>
-        <h2 class="logo">AM.</h2>
-
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#skills">Skills</a></li>
-           
-        </ul>
-    </nav>
-
     
-    <section id="home" class="hero">
+<body>
+    <header>
+        <nav aria-label="Primary navigation">
+            <h2 class="logo">AM.</h2>
 
-        <div class="content">
-            <h3>Hello, It's Me</h3>
-            <h1>Abhishek Mishra</h1>
-            <h2>Java Developer & Web Developer</h2>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#skills">Skills</a></li>
+            </ul>
 
-            <p>
-                I am a B.Tech student passionate about Java,
-                HTML, CSS and JavaScript.
-            </p>
+            <button class="menu-toggle" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
 
-            <a href="photo.jpg" download class="abhi">
-                Download CV
-            </a>
+    <main>
+        <section id="home" class="hero">
+            <div class="content">
+                <h3>Hello, It's Me</h3>
+                <h1>Abhishek Mishra</h1>
+                <h2>Java Developer &amp; Web Developer</h2>
 
-            <div class="social">
-                <a href="https://github.com/Abhishek972952" >GitHub</a>
-                <a href="https://instagram.com/a_v_i_n_a_s_h234">Instagram</a>
-                <a href="https://www.linkedin.com/in/Abhishek Mishra">LinkedIn</a>
+                <p>
+                    I am a B.Tech student passionate about Java,
+                    HTML, CSS and JavaScript.
+                </p>
+
+                
+
+                <div class="social">
+                    <a href="https://github.com/Abhishek972952" aria-label="GitHub">GitHub</a>
+                    <a href="https://instagram.com/a_v_i_n_a_s_h234" aria-label="Instagram">Instagram</a>
+                    <a href="https://www.linkedin.com/in/Abhishek Mishra" aria-label="LinkedIn">LinkedIn</a>
+                </div>
             </div>
-        </div>
 
-        <div class="image">
-            <img src="image4.jpg" alt="Abhishek">
-        </div>
+            <div class="image">
+                <img src="./image4.jpg" alt="Abhishek" />
+            </div>
+        </section>
 
-    </section>
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-text">
+                Hi, I'm Abhishek Mishra, a B.Tech 3rd-year student with a strong interest
+                in Java programming and web development. I enjoy building responsive
+                websites and solving coding problems to improve my technical skills.
+            </p>
+        </section>
 
+        <section id="resume">
+            <h2 class="section-title">Resume</h2>
+            <div class="resume-layout">
+                <div class="resume-card">
+                    <h3>Education</h3>
+                    <p><strong>B.Tech Student</strong></p>
+                    <p>Focused on software development, Java programming, web technologies, and database systems.</p>
+                </div>
+<div>
     
-    <section id="about">
-        <h2 class="section-title">About Me</h2>
+</div>
+                
 
-        <p style="text-align:center">
-            Hi, I'm Abhishek Mishra, a B.Tech 3rd-year student with a strong interest
-        in Java programming and web development. I enjoy building responsive
-        websites and solving coding problems to improve my technical skills.
-        </p>
-    </section>
+                <div class="resume-card">
+                    <h3>Career Objective</h3>
+                    <p>To build strong software solutions, improve problem-solving skills, and work as a Java or full-stack web developer.</p>
+                </div>
+            </div>
+        </section>
 
-    
-    <section id="projects">
+        <section id="projects">
+            <h2 class="section-title">Projects</h2>
 
-        <h2 class="section-title">Projects</h2>
+            <div class="project-grid">
+                <article class="project">
+                    <h3>Portfolio Website</h3>
+                    <p>Built using HTML, CSS and JavaScript.</p>
+                    <span class="project-tag">Web Development</span>
+                </article>
 
-        <div class="project">
-            <h3>Portfolio Website</h3>
-            <p>Built using HTML, CSS and JavaScript.</p>
-        </div>
+                <article class="project">
+                    <h3>Login and Signup Calculator</h3>
+                    <p>Form validation and calculator interface.</p>
+                    <span class="project-tag">JavaScript</span>
+                </article>
 
-        <div class="project">
-            <h3>login and signup :calculatar</h3>
-            <p>Form validation:</p>
-        </div>
+                <article class="project">
+                    <h3>Java Desktop App</h3>
+                    <p>Database-driven student or employee management workflow.</p>
+                    <span class="project-tag">Java / JDBC</span>
+                </article>
+            </div>
+        </section>
 
-    </section>
+        <section id="contact">
+            <h2 class="section-title">Contact Me</h2>
 
-    
-    <section id="contact">
+            <form id="contact-form">
+                <input type="text" id="name" placeholder="Your Name" required />
+                <input type="email" id="email" placeholder="Your Email" required />
+                <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
 
-        <h2 class="section-title">Contact Me</h2>
+        <section id="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="card">
+                <div>Java/JDBC/JSP/SERVLET</div>
+                <div>HTML</div>
+                <div>CSS</div>
+                <div>JavaScript</div>
+                <div>SQL</div>
+                <div>Git &amp; GitHub</div>
+            </div>
+        </section>
 
-        <form id="contact-form">
-            <input type="text" id="name" placeholder="Your Name" required>
+        <section id="inspiration">
+            <h2 class="section-title">My Inspiration</h2>
+            <div class="inspiration-card">
+                <img src="bhagatsingh.jpg" alt="My Inspiration" />
+                <h3>Bhagat Singh</h3>
+                <p>
+                    Bhagat Singh was an Indian anti-colonial revolutionary who participated in the struggle for independence and inspired generations with courage and sacrifice.
+                </p>
+            </div>
+        </section>
+    </main>
 
-            <input type="email" id="email" placeholder="Your Email" required>
+    <footer>
+        <p class="last">This is my first portfolio website.</p>
+    </footer>
 
-            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
-
-            <button type="submit">Send Message</button>
-        </form>
-
-    </section>
-
-    <section id="skills">
-         <h2 class="section-title">Skills</h2> 
-         <div class="card">
-             * Java/JDBC/JSP/SERVLET<br><br> * HTML<br><br>* CSS<br><br> * JavaScript<br><br>*  SQL<br><br>*  Git & GitHub </div> </section>
-
-             <section id="inspiration">
-
-    <h2 class="section-title">My Inspiration</h2>
-
-    <div class="inspiration-card">
-
-        <img src="./bhagatsingh.jpg" alt="My Inspiration">
-
-        <h3>Bhagt Singh</h3>
-
-        <p>
-           Bhagat Singh was an Indian anti-colonial revolutionary who participated in the mistaken murder of a junior British police officer in December 1928 in what was intended to be retaliation for the death of an Indian nationalis
-        </p>
-
-    </div>
-
-</section>
-
-
-
-    <p class="last">This is my first portfolio website:</p>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="Array.js"></script>
+</body>
+</html>
+
    
 
       
